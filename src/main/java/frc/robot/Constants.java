@@ -15,6 +15,9 @@ import edu.wpi.first.wpilibj.RobotBase;
  * (log replay from a file).
  */
 public final class Constants {
+  public static final int ELEVATOR_LEFT_ID = 0;
+  public static final int ELEVATOR_RIGHT_ID = 0;
+
   public static final Mode simMode = Mode.SIM;
   public static final Mode currentMode = RobotBase.isReal() ? Mode.REAL : simMode;
 
