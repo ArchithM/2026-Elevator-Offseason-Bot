@@ -17,6 +17,7 @@ public class ElevatorIOTalonFX implements ElevatorIO {
     config.MotionMagic.MotionMagicAcceleration = 0;
     config.MotionMagic.MotionMagicCruiseVelocity = 0;
     config.MotorOutput.NeutralMode = null;
+    motor.getConfigurator().apply(config); 
   }
 
   public void updateInputs(ElevatorIOInputs inputs) {
