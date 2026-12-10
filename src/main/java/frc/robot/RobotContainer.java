@@ -26,9 +26,7 @@ import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.drive.ModuleIOTalonFX;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorConstants;
-import frc.robot.subsystems.elevator.ElevatorIO;
 import frc.robot.subsystems.elevator.ElevatorIOTalonFX;
-
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
 /**
@@ -155,7 +153,11 @@ public class RobotContainer {
                     drive)
                 .ignoringDisable(true));
     controller.a().onTrue(elevator.setPosition(ElevatorConstants.DOWN_POSITION));
-    controller.b().onTrue(elevator.setPosition((ElevatorConstants.UP_POSITION - ElevatorConstants.DOWN_POSITION)/2));
+    controller
+        .b()
+        .onTrue(
+            elevator.setPosition(
+                (ElevatorConstants.UP_POSITION - ElevatorConstants.DOWN_POSITION) / 2));
     controller.x().onTrue(elevator.setPosition(ElevatorConstants.UP_POSITION));
   }
 

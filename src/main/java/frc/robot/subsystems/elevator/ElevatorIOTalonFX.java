@@ -9,15 +9,14 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 
 public class ElevatorIOTalonFX implements ElevatorIO {
   private final TalonFX motor = new TalonFX(22, CANBus.roboRIO());
-  private final MotionMagicVoltage request = new MotionMagicVoltage(0);
 
   public ElevatorIOTalonFX() {
     TalonFXConfiguration config = new TalonFXConfiguration();
-    config.Slot0.kG = ElevatorConstants.kG;
-    config.Slot0.kP = ElevatorConstants.kP;
-    config.MotionMagic.MotionMagicAcceleration = ElevatorConstants.ACCELERATION;
-    config.MotionMagic.MotionMagicCruiseVelocity = ElevatorConstants.VELOCITY;
-    config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
+    config.Slot0.kG = 0;
+    config.Slot0.kP = 0;
+    config.MotionMagic.MotionMagicAcceleration = 0;
+    config.MotionMagic.MotionMagicCruiseVelocity = 0;
+    config.MotorOutput.NeutralMode = null;
   }
 
   public void updateInputs(ElevatorIOInputs inputs) {
@@ -35,7 +34,5 @@ public class ElevatorIOTalonFX implements ElevatorIO {
     inputs.temp = motor.getDeviceTemp().getValueAsDouble();
   }
 
-  public void setPosition(double position){
-    motor.setControl(request.withPosition(position));
-  }
+
 }
